@@ -11,6 +11,7 @@ import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.List;
 
@@ -32,7 +33,7 @@ public class LeadService {
 
     private String computeBadge(Lead lead) {
         if (lead.getNextFollowUp()==null) return "";
-        var today = LocalDate.now(ZoneOffset.UTC);
+        var today = LocalDate.now(ZoneId.of("Asia/Kolkata"));
         if ((lead.getStatus()!=LeadStatus.WON && lead.getStatus()!=LeadStatus.LOST)
                 && lead.getNextFollowUp().isBefore(today)) return "Overdue";
         if (lead.getNextFollowUp().isEqual(today)) return "Today";
